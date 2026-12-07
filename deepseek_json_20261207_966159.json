@@ -1,0 +1,14 @@
+{
+  "name": "واحد بازرگانی گچ ابریشم",
+  "short_name": "گچ ابریشم",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14263d",
+  "theme_color": "#14263d",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
