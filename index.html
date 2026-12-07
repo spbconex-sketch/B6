@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#14263d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="گچ ابریشم">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>واحد بازرگانی گچ ابریشم</title>
+<style>
+:root{--navy:#14263d;--n2:#203d5d;--or:#c9a227;--gold:#c9a227;--bg:#f3f6fa;--cd:#fff;--tx:#1c2b3d;--mu:#718096;--ln:#e6ebf1;--gr:#198754;--rd:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1621;--cd:#16222f;--tx:#e8eef5;--mu:#93a3b5;--ln:#243446}}
+*{box-sizing:border-box}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Arial,sans-serif;font-size:13px}
+button{border:0;background:var(--or);color:#fff;padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--ln);border-radius:10px;margin:5px 0 10px;font:inherit;background:var(--cd);color:var(--tx)}
+label{display:block;font-size:11px;color:var(--mu);margin-top:4px}
+#lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:var(--navy)}
+.lk{width:100%;max-width:340px;text-align:center;color:#fff}
+.lk h1{margin:12px 0 4px;font-size:26px}
+.lk p{color:#cbd5e1;font-size:12px;margin:0 0 18px}
+.lk input{background:#ffffff14;border-color:#ffffff40;color:#fff;text-align:center}
+.lk button{width:100%;padding:13px;margin-bottom:8px;font-size:14px}
+#err{color:#ffb4a8;min-height:18px;font-size:12px}
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 22px;border-radius:0 0 26px 26px;border-bottom:3px solid var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.br{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:800}
+.br small{display:block;font-size:10px;color:#cbd5e1;font-weight:400}
+.gr{margin-top:16px;font-size:12px;color:#dbe5ef}
+.gr b{display:block;font-size:20px;color:#fff;margin-top:4px}
+main{padding:14px;max-width:900px;margin:auto;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
+.sh h2{font-size:15px;margin:0}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mt,.pn{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.mt span{font-size:11px;color:var(--mu)}
+.mt strong{display:block;font-size:22px;margin:8px 0 4px;color:var(--or)}
+.mt em{font-size:10px;color:var(--gr);font-style:normal}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mu{color:var(--mu);font-size:11px}
+.li{padding:11px 0;border-bottom:1px solid var(--ln)}
+.li:last-child{border:0}
+.li small{display:block;color:var(--mu);font-size:10px;margin-top:5px}
+.sm{padding:6px 10px;font-size:11px}
+.d{background:var(--rd)}
+.s{background:var(--n2)}
+.pgx{display:none}.pgx.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--cd);border-top:1px solid var(--ln);display:flex;justify-content:space-between;overflow-x:auto;padding:8px 2px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;color:var(--mu);padding:4px 6px;font-size:10px;flex:0 0 auto;min-width:56px}
+nav button.on{color:var(--or);font-weight:700}
+nav b{display:block;font-size:17px}
+#toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:14px;right:14px;background:var(--navy);color:#fff;padding:12px;border-radius:12px;z-index:30;font-size:12px}
+.paper{background:#fff;color:#14263d;border:1px solid var(--ln);border-top:5px solid var(--or);border-radius:6px;padding:18px;line-height:2;font-size:12px;margin-bottom:12px}
+.paper h3{text-align:center;margin:8px 0}
+.ft{border-top:1px solid #dde;margin-top:14px;padding-top:8px;font-size:9px;color:#718096;text-align:center}
+.tb{width:100%;border-collapse:collapse;font-size:11px}
+.tb th,.tb td{border:1px solid #cfd6e0;padding:4px;text-align:center}
+.tb th{background:#eef2f7}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.card .ph{height:120px;background:linear-gradient(135deg,#14263d,#c9a227);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:8px}
+.card .bd{padding:10px;font-size:12px}
+@media(min-width:650px){.g{grid-template-columns:repeat(4,1fr)}}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;inset:0;border:0}}
+</style></head><body>
+
+<div id="toast" hidden></div>
+
+<div id="lock"><div class="lk">
+<h1>گچ ابریشم</h1>
+<p>واحد بازرگانی و اتوماسیون فروش<br>شرکت صنعتی و معدنی نگین فلات پارس</p>
+<input id="pw" type="password" placeholder="رمز عبور" autocomplete="current-password">
+<button id="go">ورود</button>
+<div id="err"></div>
+<p style="color:#94a3b8;margin-top:14px;font-size:11px">طراح و مجری: هادی راد</p>
+</div></div>
+
+<div id="app" hidden>
+<header><div class="top">
+<div class="br"><div>گچ ابریشم<small>واحد بازرگانی و فروش</small></div></div>
+<button class="sm s" onclick="lockUI()">🔒 قفل</button>
+</div>
+<div class="gr"><span id="dt"></span><b id="hi"></b><span id="hr"></span></div></header>
+
+<main>
+
+<section class="pgx on" id="home">
+<div class="sh"><h2>داشبورد مدیریتی</h2></div>
+<div class="g" id="m"></div>
+<div class="sh"><h2>سفارش‌های در جریان</h2><button class="sm" onclick="go('orders')">تولید</button></div>
+<div class="pn" id="homeOrd"></div>
+<div class="sh"><h2>پیگیری‌های امروز</h2></div>
+<div class="pn" id="homeFol"></div>
+</section>
+
+<section class="pgx" id="prod">
+<div class="sh"><h2>محصولات | گالری</h2></div>
+<div class="gal" id="gal"></div>
+<div class="sh"><h2>مشخصات فنی</h2></div>
+<div class="pn">
+<label>انتخاب محصول</label>
+<select id="specSel" onchange="showSpec()"></select>
+<div id="specBox" class="mu" style="margin-top:10px"></div>
+</div>
+</section>
+
+<section class="pgx" id="sales">
+<div class="sh"><h2>فروش | پیش‌فاکتور</h2></div>
+<div class="pn">
+<label>مشتری</label><input id="cu" placeholder="نام مشتری / شرکت">
+<label>محصول</label><select id="pr" onchange="pfPrice()"></select>
+<div class="g">
+<div><label>تعداد (کیسه ۳۰ کیلویی)</label><input id="qty" type="number" value="1" oninput="pfCalc()"></div>
+<div><label>قیمت واحد (تومان)</label><input id="price" type="number" oninput="pfCalc()"></div>
+<div><label>تخفیف ٪</label><input id="disc" type="number" value="0" oninput="pfCalc()"></div>
+<div><label>مالیات ٪</label><input id="vat" type="number" value="10" oninput="pfCalc()"></div>
+</div>
+<label>توضیحات</label><input id="note">
+<div class="row"><b id="tot" class="mu">جمع: ۰ تومان</b></div>
+<button class="s" onclick="pfAdd()">＋ افزودن ردیف</button>
+<div id="rows" style="margin-top:8px"></div>
+<button style="width:100%;margin-top:8px" onclick="pfIssue()">صدور پیش‌فاکتور</button>
+</div>
+<div id="inv"></div>
+<div id="invBtn" hidden><button class="s" style="width:100%;margin-bottom:12px" onclick="print()">🖨️ چاپ / PDF</button></div>
+<div class="sh"><h2>بایگانی پیش‌فاکتورها</h2></div>
+<div class="pn" id="invList"></div>
+</section>
+
+<section class="pgx" id="customers">
+<div class="sh"><h2>مشتریان</h2></div>
+<div class="pn">
+<label>نام</label><input id="cn">
+<div class="g">
+<div><label>تلفن</label><input id="cph" type="tel"></div>
+<div><label>شهر</label><input id="cc"></div>
+</div>
+<label>یادداشت</label><input id="cnt">
+<button onclick="addC()">ثبت مشتری</button>
+</div>
+<div class="pn" id="cList"></div>
+</section>
+
+<section class="pgx" id="orders">
+<div class="sh"><h2>تولید و تحویل</h2></div>
+<div class="pn">
+<label>مشتری</label><input id="oCu">
+<label>محصول</label><select id="oPr"></select>
+<div class="g">
+<div><label>تعداد (کیسه)</label><input id="oQty" type="number" value="1"></div>
+<div><label>تاریخ تحویل</label><input id="oDue" type="date"></div>
+</div>
+<label>وضعیت</label>
+<select id="oSt"><option>در انتظار تولید</option><option>در حال تولید</option><option>آماده بارگیری</option><option>تحویل شد</option></select>
+<button onclick="addO()">ثبت سفارش</button>
+</div>
+<div class="pn" id="oList"></div>
+</section>
+
+<section class="pgx" id="brand">
+<div class="sh"><h2>برندبوک</h2></div>
+<div class="pn">
+<b>نگین فلات پارس | گچ ابریشم</b>
+<p class="mu">بیش از ۱۵ سال تجربه در تولید و صادرات گچ. تولیدکننده انواع گچ‌های صنعتی و ساختمانی با فناوری روز و اتوماسیون پیشرفته. ۹ محصول فعال، گواهینامه‌های بین‌المللی و ملی، صادرات به ۸ کشور.</p>
+<p class="mu">ارزش‌ها: شفافیت، بسته‌بندی هماهنگ، هویت متمایز، کیفیت پایدار.</p>
+<p class="mu">مشوق‌ها: هر کیسه همراه ماله پلاستیکی هدیه؛ هر ۲۰ کیسه یک دست لباس کار نشان‌دار.</p>
+<p class="mu">فرآیند مشترک: شناسایی فرصت ← نیازسنجی ← پیشنهاد فنی-اقتصادی ← مذاکره و سفارش ← تأمین و ابزار.</p>
+</div>
+<div class="sh"><h2>خلاصه قرارداد</h2></div>
+<div class="pn">
+<p class="mu">طرف اول: شرکت گچ سمنان (بخش تولید). طرف دوم: شرکت بناگر — آقای هادی راد (بخش توسعه، فروش و بازرگانی).</p>
+<p class="mu">موضوع: مشارکت در برندینگ، فروش و بازرگانی. مدت: ۶ ماه از ۱۴۰۵/۰۹/۱۷ تا ۱۴۰۶/۰۳/۱۷، قابل تمدید کتبی.</p>
+<p class="mu">مبلغ: ۲۵,۰۰۰,۰۰۰,۰۰۰ ریال. پرداخت: ۵۰٪ پیش‌پرداخت هنگام امضا، مانده طبق صورت‌جلسات.</p>
+<p class="mu">۹ ماده: موضوع، تعهدات طرف دوم (توسعه برند و فروش)، تعهدات طرف اول (تولید و تأمین)، مبلغ و پرداخت، اجرا و تعهدات مشترک، مدت، حل اختلاف، منافع و مالکیت، نسخ و اعتبار.</p>
+</div>
+</section>
+
+<section class="pgx" id="settings">
+<div class="sh"><h2>تنظیمات</h2></div>
+<div class="pn">
+<b>تغییر رمز</b>
+<input id="pwOld" type="password" placeholder="رمز فعلی">
+<input id="pwNew" type="password" placeholder="رمز جدید (حداقل ۶ نویسه)">
+<button onclick="chpw()">تغییر رمز</button>
+</div>
+<div class="pn">
+<b>پشتیبان‌گیری</b>
+<p class="mu">داده‌ها فقط روی همین گوشی ذخیره می‌شوند.</p>
+<button class="s" onclick="expD()">دریافت فایل پشتیبان</button>
+<label>بازیابی</label>
+<input type="file" accept="application/json" onchange="impD(this.files[0])">
+</div>
+<div class="pn">
+<b>اطلاعات شرکت</b>
+<label>نام شرکت</label><input id="sCo">
+<label>برند</label><input id="sBr">
+<label>تلفن</label><input id="sPh" placeholder="۰۲۱...">
+<label>وب‌سایت</label><input id="sWeb" placeholder="www...">
+<label>حساب بانکی</label><input id="sBank" placeholder="بانک / شعبه / شماره حساب">
+<button onclick="saveCo()">ذخیره</button>
+</div>
+<p class="mu" id="ver"></p>
+</section>
+
+</main>
+
+<nav>
+<button class="on" data-p="home" onclick="go('home')"><b>⌂</b>خانه</button>
+<button data-p="prod" onclick="go('prod')"><b>🧱</b>محصولات</button>
+<button data-p="sales" onclick="go('sales')"><b>🧾</b>فروش</button>
+<button data-p="customers" onclick="go('customers')"><b>♙</b>مشتریان</button>
+<button data-p="orders" onclick="go('orders')"><b>🚚</b>تولید</button>
+<button data-p="brand" onclick="go('brand')"><b>📘</b>برند</button>
+<button data-p="settings" onclick="go('settings')"><b>⚙</b>تنظیمات</button>
+</nav>
+</div>
+
+<script>
+const APP_VERSION='1.0.0';
+const $=i=>document.getElementById(i);
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>fa((Math.round(n||0)).toLocaleString('en-US'));
+const today=()=>new Date().toLocaleDateString('en-CA');
+
+const DEF={
+  products:[
+    {id:'p1',n:'گچ ابریشم سفیدکاری',u:'کیسه ۳۰ کیلوگرمی',p:180000,d:'مصرف سفیدکاری و پرداخت نهایی، چسبندگی بالا، زمان گیرش کنترل‌شده.'},
+    {id:'p2',n:'گچ ابریشم دوکاره',u:'کیسه ۳۰ کیلوگرمی',p:200000,d:'مناسب سفیدکاری و زیرکار، مقاومت مطلوب در برابر رطوبت.'},
+    {id:'p3',n:'گچ ابریشم زیرکار',u:'کیسه ۳۰ کیلوگرمی',p:150000,d:'زیرکار گچی با روانی مناسب، صرفه اقتصادی در حجم بالا.'},
+    {id:'p4',n:'گچ ابریشم ایک',u:'کیسه ۳۰ کیلوگرمی',p:220000,d:'گچ ویژه با خلوص بالا برای پروژه‌های خاص و نمای داخلی.'}
+  ],
+  customers:[], orders:[], invoices:[],
+  company:{name:'شرکت صنعتی و معدنی نگین فلات پارس',brand:'گچ ابریشم',ph:'',web:'',bank:''}
+};
+const D=L('ga_d',null)||JSON.parse(JSON.stringify(DEF));
+if(!D.products||!D.products.length)D.products=DEF.products;
+const sv=()=>S('ga_d',D);
+function toast(s){const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,2400)}
+
+const DEFPW='Gach1405';
+const sha=async s=>{const b=new TextEncoder().encode(s);if(crypto.subtle){const h=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}return String(b.reduce((a,x)=>(a*31+x)>>>0,7))};
+function lockUI(){$('app').hidden=true;$('lock').hidden=false;$('pw').value='';$('err').textContent=''}
+$('go').onclick=async()=>{
+  const p=$('pw').value, st=L('ga_auth',null);
+  if(!st){ if(p!==DEFPW)return $('err').textContent='رمز اولیه نادرست است'; S('ga_auth',{h:await sha(p)}); return enter(); }
+  if(await sha(p)!==st.h)return $('err').textContent='رمز نادرست است';
+  enter();
+};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+function enter(){
+  $('lock').hidden=true;$('app').hidden=false;
+  $('hi').textContent='واحد بازرگانی گچ ابریشم';
+  $('hr').textContent='طراح و مجری: هادی راد';
+  $('dt').textContent=fa(new Date().toLocaleDateString('fa-IR'));
+  fillSelects(); render(); go('home');
+}
+function go(p){document.querySelectorAll('.pgx').forEach(x=>x.classList.toggle('on',x.id===p));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='prod')drawGal();if(p==='sales')fillSelects();if(p==='orders')fillSelects();render()}
+async function chpw(){const st=L('ga_auth',null);if(!st)return;if(await sha($('pwOld').value)!==st.h)return toast('رمز فعلی نادرست');if($('pwNew').value.length<6)return toast('رمز جدید حداقل ۶ نویسه');S('ga_auth',{h:await sha($('pwNew').value)});$('pwOld').value=$('pwNew').value='';toast('رمز تغییر کرد')}
+
+function drawGal(){const g=$('gal');g.innerHTML=D.products.map(p=>`<div class="card"><div class="ph">${esc(p.n.split(' ')[1]||p.n)}</div><div class="bd"><b>${esc(p.n)}</b><div class="mu">${esc(p.u)}</div><div style="color:var(--or);margin-top:6px">${nf(p.p)} تومان</div></div></div>`).join('')}
+function showSpec(){const p=D.products.find(x=>x.id===$('specSel').value);$('specBox').innerHTML=p?`<b>${esc(p.n)}</b><br>${esc(p.d)}<br>واحد: ${esc(p.u)}<br>قیمت پایه: ${nf(p.p)} تومان`:'—'}
+function fillSelects(){
+  const pr=D.products.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('');
+  ['pr','oPr'].forEach(id=>{const el=$(id);if(el)el.innerHTML=pr});
+  const ss=$('specSel');if(ss){ss.innerHTML=pr;showSpec()}
+  $('cList').innerHTML=D.customers.length?D.customers.map(c=>`<div class="li"><b>${esc(c.n)}</b><small>${esc(c.ph||'')} ${esc(c.c||'')}</small><small>${esc(c.nt||'')}</small></div>`).join(''):'<div class="mu">مشتری ثبت نشده</div>';
+  $('oList').innerHTML=D.orders.length?D.orders.map(o=>`<div class="li"><div class="row"><b>${esc(o.cu)}</b><span class="mu">${esc(o.st)}</span></div><small>${esc(o.pn)} × ${fa(o.q)} · تحویل ${esc(o.due||'—')}</small></div>`).join(''):'<div class="mu">سفارشی ثبت نشده</div>';
+  $('invList').innerHTML=D.invoices.length?D.invoices.map((f,i)=>`<div class="li"><div class="row"><b>${esc(f.no)}</b><button class="sm" onclick="viewInv(${i})">مشاهده</button></div><small>${esc(f.cu)} · ${nf(f.tot)} تومان · ${esc(f.date)}</small></div>`).join(''):'<div class="mu">پیش‌فاکتوری صادر نشده</div>';
+  $('sCo').value=D.company.name;$('sBr').value=D.company.brand;$('sPh').value=D.company.ph;$('sWeb').value=D.company.web;$('sBank').value=D.company.bank;
+}
+
+let rows=[];let lastInv=-1;
+function pfPrice(){const p=D.products.find(x=>x.id===$('pr').value);if(p){$('price').value=p.p;}pfCalc()}
+function pfCalc(){const q=+$('qty').value||0,p=+$('price').value||0,d=+$('disc').value||0,v=+$('vat').value||0;
+  const sub=q*p, dis=sub*d/100, net=sub-dis, tax=net*v/100, tot=net+tax;
+  $('tot').textContent='جمع: '+nf(tot)+' تومان'}
+function pfAdd(){const p=D.products.find(x=>x.id===$('pr').value);
+  if(!p)return;const q=+$('qty').value||1,d=+$('disc').value||0;
+  rows.push({n:p.n,u:p.u,q,p:+$('price').value||p.p,d});
+  drawRows();pfCalc()}
+function drawRows(){const r=$('rows');
+  if(!rows.length){r.innerHTML='<div class="mu">ردیفی افزوده نشده</div>';return}
+  const sub=rows.reduce((s,x)=>s+x.q*x.p,0),dis=rows.reduce((s,x)=>s+x.q*x.p*x.d/100,0),net=sub-dis,tax=net*(+$('vat').value||0)/100,tot=net+tax;
+  r.innerHTML=`<table class="tb"><tr><th>#</th><th>شرح</th><th>تعداد</th><th>فی</th><th>جمع</th><th></th></tr>${rows.map((x,i)=>`<tr><td>${fa(i+1)}</td><td>${esc(x.n)}</td><td>${fa(x.q)}</td><td>${nf(x.p)}</td><td>${nf(x.q*x.p*(1-x.d/100))}</td><td><button class="sm d" onclick="delRow(${i})">×</button></td></tr>`).join('')}</table>
+  <div class="mu" style="margin-top:6px">جمع نهایی: ${nf(tot)} تومان</div>`}
+function delRow(i){rows.splice(i,1);drawRows()}
+function pfIssue(){const cu=$('cu').value.trim();if(!cu||!rows.length)return toast('مشتری و حداقل یک ردیف لازم است');
+  const vat=+$('vat').value||0;const sub=rows.reduce((s,x)=>s+x.q*x.p,0),dis=rows.reduce((s,x)=>s+x.q*x.p*x.d/100,0),net=sub-dis,tax=net*vat/100,tot=net+tax;
+  const y=fa(new Date().getFullYear());const no='پ.ف/'+y+'/'+fa(String(D.invoices.length+1).padStart(3,'0'));
+  const f={no,cu,items:rows.slice(),vat,tot,date:new Date().toLocaleDateString('fa-IR'),note:$('note').value};
+  D.invoices.unshift(f);sv();rows=[];drawRows();['cu','note'].forEach(i=>$(i).value='');viewInv(0);lastInv=0;render();toast('پیش‌فاکتور صادر شد')}
+function viewInv(i){const f=D.invoices[i];if(!f)return;lastInv=i;
+  const co=D.company;
+  const netSum=f.items.reduce((s,x)=>s+x.q*x.p*(1-x.d/100),0);
+  const taxSum=f.tot-netSum;
+  $('inv').innerHTML=`<div class="paper">
+  <h3>${esc(co.brand)}</h3>
+  <div class="mu" style="text-align:center">${esc(co.name)}</div>
+  <hr>
+  <div class="row"><span>شماره: <bdi>${esc(f.no)}</bdi></span><span>تاریخ: ${esc(f.date)}</span></div>
+  <p>مشتری: <b>${esc(f.cu)}</b></p>
+  <table class="tb"><tr><th>#</th><th>شرح</th><th>تعداد</th><th>فی</th><th>تخفیف٪</th><th>جمع</th></tr>
+  ${f.items.map((x,k)=>`<tr><td>${fa(k+1)}</td><td>${esc(x.n)}</td><td>${fa(x.q)}</td><td>${nf(x.p)}</td><td>${fa(x.d)}</td><td>${nf(x.q*x.p*(1-x.d/100))}</td></tr>`).join('')}
+  </table>
+  <p>مالیات (${fa(f.vat)}٪): ${nf(taxSum)} تومان</p>
+  <p><b>مبلغ نهایی: ${nf(f.tot)} تومان</b></p>
+  ${f.note?'<p class="mu">توضیح: '+esc(f.note)+'</p>':''}
+  <div class="ft">${esc(co.name)} ${co.ph?'· '+esc(co.ph):''} ${co.web?'· '+esc(co.web):''}<br>${esc(co.bank||'')}</div>
+  </div>`;
+  $('invBtn').hidden=false;
+}
+
+function addC(){const n=$('cn').value.trim();if(!n)return toast('نام لازم است');D.customers.unshift({n,ph:$('cph').value,c:$('cc').value,nt:$('cnt').value,d:today()});sv();['cn','cph','cc','cnt'].forEach(i=>$(i).value='');render();toast('مشتری ثبت شد')}
+
+function addO(){const cu=$('oCu').value.trim();if(!cu)return toast('مشتری لازم است');const p=D.products.find(x=>x.id===$('oPr').value);
+  D.orders.unshift({cu,pn:p?p.n:'',q:+$('oQty').value||1,due:$('oDue').value,st:$('oSt').value,d:today()});sv();
+  ['oCu','oQty','oDue'].forEach(i=>$(i).value='');render();toast('سفارش ثبت شد')}
+
+function saveCo(){D.company={name:$('sCo').value,brand:$('sBr').value,ph:$('sPh').value,web:$('sWeb').value,bank:$('sBank').value};sv();toast('ذخیره شد')}
+function expD(){const b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gach-backup.json';a.click()}
+function impD(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(x&&x.products){Object.assign(D,x);sv();fillSelects();render();toast('بازیابی شد')}}catch(e){toast('فایل معتبر نیست')}};r.readAsText(f)}
+
+function render(){
+  if($('app').hidden)return;
+  const open=D.orders.filter(o=>o.st!=='تحویل شد').length;
+  const tot=D.invoices.reduce((s,f)=>s+f.tot,0);
+  $('m').innerHTML=`
+  <div class="mt"><span>سفارش باز</span><strong>${fa(open)}</strong><em>تولید و تحویل</em></div>
+  <div class="mt"><span>پیش‌فاکتور</span><strong>${fa(D.invoices.length)}</strong><em>مجموع ${nf(tot)} ت</em></div>
+  <div class="mt"><span>مشتری</span><strong>${fa(D.customers.length)}</strong><em>CRM</em></div>
+  <div class="mt"><span>محصول</span><strong>${fa(D.products.length)}</strong><em>گالری و مشخصات</em></div>`;
+  $('homeOrd').innerHTML=D.orders.filter(o=>o.st!=='تحویل شد').slice(0,4).map(o=>`<div class="li"><div class="row"><b>${esc(o.cu)}</b><span class="mu">${esc(o.st)}</span></div><small>${esc(o.pn)} × ${fa(o.q)} · ${esc(o.due||'—')}</small></div>`).join('')||'<div class="mu">همه تحویل شده‌اند</div>';
+  $('homeFol').innerHTML=D.customers.slice(0,4).map(c=>`<div class="li"><b>${esc(c.n)}</b><small>${esc(c.ph||'')} · ${esc(c.nt||'')}</small></div>`).join('')||'<div class="mu">مشتری ثبت نشده</div>';
+  $('ver').textContent='نسخه '+APP_VERSION;
+}
+
+if(L('ga_auth',null)){ $('pw').placeholder='رمز عبور'; }
+fillSelects();
+</script>
+</body></html>
